@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart To-Do App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- THEME TOGGLE BUTTON -->
+<button id="themeToggle" class="theme-toggle" title="Toggle theme">🌙</button>
+
+<div class="app-wrapper">
+  <h1 class="app-title">Smart To-Do App</h1>
+
+  <div class="container">
+
+    <!-- LEFT SIDE: CREATE TASK -->
+    <div class="box">
+      <h2>Create Task</h2>
+
+      <input type="text" id="taskTitle" placeholder="Task title">
+
+      <div class="row">
+        <input type="date" id="taskDate">
+        <input type="time" id="taskTime">
+      </div>
+
+      <!-- PRIORITY SELECTION -->
+      <div class="priority-container">
+        <span>Priority:</span>
+        <button class="priority-btn" data-priority="High">High</button>
+        <button class="priority-btn active" data-priority="Medium">Medium</button>
+        <button class="priority-btn" data-priority="Low">Low</button>
+      </div>
+
+      <!-- QUICK NOTES -->
+      <select id="taskQuickNote">
+        <option value="">Quick Note</option>
+        <option value="Complete ASAP">Complete ASAP</option>
+        <option value="Very Important">Very Important</option>
+        <option value="Don't Forget">Don't Forget</option>
+        <option value="Reminder">Reminder</option>
+      </select>
+
+      <textarea id="taskNote" placeholder="Additional note (optional)"></textarea>
+
+      <!-- DAILY REPEAT -->
+      <label class="daily-check">
+        <input type="checkbox" id="repeatDaily">
+        <span>Repeat Daily</span>
+      </label>
+
+      <button id="addTaskBtn">Add Task</button>
+    </div>
+
+    <!-- RIGHT SIDE: TASK LIST -->
+    <div class="box">
+      <h2>Your Tasks</h2>
+
+      <input type="text" id="searchInput" placeholder="Search task">
+
+    <!-- SORT TASKS -->
+    <div class="sort-container">
+    <button class="sort-btn active" data-filter="all">All</button>
+    <button class="sort-btn" data-filter="completed">Completed</button>
+    <button class="sort-btn" data-filter="pending">Pending</button>
+    </div>
+
+
+      <!-- PROGRESS BAR -->
+      <div class="progress-container">
+        <div id="progressBar"></div>
+      </div>
+      <div id="progressText">0 of 0 completed</div>
+
+      <ul id="taskList"></ul>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
